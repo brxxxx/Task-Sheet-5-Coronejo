@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>GovTech Tracker PH - National ICT Governance Dashboard</title>
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="assets/vendors/feather/feather.css">
+    <link rel="stylesheet" href="assets/vendors/mdi/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="assets/vendors/css/vendor.bundle.base.css">
+    <link rel="stylesheet" href="assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.css">
+    <!-- endinject -->
+    <!-- Plugin css for this page -->
+    <!-- End plugin css for this page -->
+    <!-- inject:css -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- endinject -->
+    <link rel="shortcut icon" href="assets/images/favicon.png" />
+    <!-- Chart.js for Data Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+
+<body class="with-welcome-text">
+    <div class="container-scroller">
+        <!-- partial:partials/_navbar.html -->
+        <nav class="navbar default-layout col-lg-12 col-12 p-0 fixed-top d-flex align-items-top flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+                <div class="me-3">
+                    <button class="navbar-toggler navbar-toggler align-self-center" type="button"
+                        data-bs-toggle="minimize">
+                        <span class="icon-menu"></span>
+                    </button>
+                </div>
+                <div>
+                    <a class="navbar-brand brand-logo" href="index.html">
+                        <span class="fw-bold text-primary">GovTech PH</span>
+                    </a>
+                    <a class="navbar-brand brand-logo-mini" href="index.html">
+                        <span class="fw-bold text-primary">GTPH</span>
+                    </a>
+                </div>
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-top">
+                <ul class="navbar-nav">
+                    <li class="nav-item fw-semibold d-none d-lg-block ms-0">
+                        <h1 class="welcome-text">National ICT <span class="text-black fw-bold">Governance
+                                Dashboard</span></h1>
+                        <h3 class="welcome-sub-text">Public ICT statistics, cybersecurity alerts, and agency updates.
+                        </h3>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item d-none d-lg-block">
+                        <div id="datepicker-popup" class="input-group date datepicker navbar-date-picker">
+                            <span class="input-group-addon input-group-prepend border-right">
+                                <span class="icon-calendar input-group-text calendar-icon"></span>
+                            </span>
+                            <input type="text" class="form-control">
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown d-none d-lg-block user-dropdown">
+                        <a class="nav-link" id="UserDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img class="img-xs rounded-circle"
+                                src="https://ui-avatars.com/api/?name=John+Brix&background=0D6EFD&color=fff"
+                                alt="Profile image"> </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="UserDropdown">
+                            <div class="dropdown-header text-center">
+                                <img class="img-md rounded-circle"
+                                    src="https://ui-avatars.com/api/?name=John+Brix&background=0D6EFD&color=fff"
+                                    alt="Profile image">
+                                <p class="mb-1 mt-3 fw-semibold">John Brix Coronejo</p>
+                                <p class="fw-light text-muted mb-0">ITSP410 - CP-3A</p>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button"
+                    data-bs-toggle="offcanvas">
+                    <span class="mdi mdi-menu"></span>
+                </button>
+            </div>
+        </nav>
+        <!-- partial -->
+        <div class="container-fluid page-body-wrapper">
+            <!-- partial:partials/_sidebar.html -->
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">
+                            <i class="mdi mdi-grid-large menu-icon"></i>
+                            <span class="menu-title">Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item nav-category">Governance</li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dashboard">
+                            <i class="menu-icon mdi mdi-chart-line"></i>
+                            <span class="menu-title">Dashboard Metrics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#agencies">
+                            <i class="menu-icon mdi mdi-office-building"></i>
+                            <span class="menu-title">Partner Agencies</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#alerts">
+                            <i class="menu-icon mdi mdi-alert-circle-outline"></i>
+                            <span class="menu-title">Alerts & Advisories</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">
+                            <i class="menu-icon mdi mdi-rocket-launch-outline"></i>
+                            <span class="menu-title">Project Tracker</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">
+                            <i class="menu-icon mdi mdi-account-box-outline"></i>
+                            <span class="menu-title">Contact Us</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <!-- partial -->
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    <div class="row" id="home">
+                        <div class="col-sm-12">
+                            <div class="home-tab">
+                                <div class="d-sm-flex align-items-center justify-content-between border-bottom">
+                                    <ul class="nav nav-tabs" role="tablist">
+                                        <li class="nav-item">
+                                            <a class="nav-link active ps-0" id="home-tab" data-bs-toggle="tab"
+                                                href="#overview" role="tab" aria-controls="overview"
+                                                aria-selected="true">System Overview</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="tab-content tab-content-basic">
+                                    <div class="tab-pane fade show active" id="overview" role="tabpanel"
+                                        aria-labelledby="overview">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div
+                                                    class="statistics-details d-flex align-items-center justify-content-between">
+                                                    <div>
+                                                        <p class="statistics-title">Cybercrime Cases (YTD)</p>
+                                                        <h3 class="rate-percentage">3,947</h3>
+                                                        <p class="text-danger d-flex"><i
+                                                                class="mdi mdi-menu-up"></i><span>+12.5%</span></p>
+                                                    </div>
+                                                    <div>
+                                                        <p class="statistics-title">Active ICT Projects</p>
+                                                        <h3 class="rate-percentage">45+</h3>
+                                                        <p class="text-success d-flex"><i
+                                                                class="mdi mdi-menu-up"></i><span>+2 New</span></p>
+                                                    </div>
+                                                    <div>
+                                                        <p class="statistics-title">Free Wi-Fi Points</p>
+                                                        <h3 class="rate-percentage">12,500</h3>
+                                                        <p class="text-success d-flex"><i
+                                                                class="mdi mdi-menu-up"></i><span>+150</span></p>
+                                                    </div>
+                                                    <div class="d-none d-md-block">
+                                                        <p class="statistics-title">System Status</p>
+                                                        <h3 class="rate-percentage text-success">Stable</h3>
+                                                        <p class="text-muted d-flex"><span>Last checked: 5m ago</span>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Metrics Section -->
+                                        <div class="row" id="dashboard">
+                                            <div class="col-lg-12 grid-margin stretch-card">
+                                                <div class="card card-rounded shadow-sm border-0">
+                                                    <div class="card-body">
+                                                        <div
+                                                            class="d-sm-flex justify-content-between align-items-start mb-4">
+                                                            <div>
+                                                                <h4 class="card-title card-title-dash">Agency
+                                                                    performance Metrics</h4>
+                                                                <p class="card-subtitle card-subtitle-dash">Comparison
+                                                                    of active cases and projects across key agencies</p>
+                                                            </div>
+                                                            <div class="d-flex gap-2">
+                                                                <select class="form-select w-auto" id="filterTarget">
+                                                                    <option value="agency">By Agency</option>
+                                                                    <option value="region">By Region</option>
+                                                                </select>
+                                                                <button class="btn btn-primary text-white"
+                                                                    id="applyFiltersBtn">Update Data</button>
+                                                            </div>
+                                                        </div>
+                                                        <div class="chart-container-large">
+                                                            <canvas id="agencyStatsChart"></canvas>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-6 grid-margin stretch-card">
+                                                <div class="card card-rounded">
+                                                    <div class="card-body">
+                                                        <h4 class="card-title card-title-dash">Cybercrime Breakdown</h4>
+                                                        <div class="chart-container-medium">
+                                                            <canvas id="cybercrimeChart"></canvas>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 grid-margin stretch-card">
+                                                <div class="card card-rounded">
+                                                    <div class="card-body">
+                                                        <h4 class="card-title card-title-dash">Privacy Complaints</h4>
+                                                        <div class="chart-container-medium">
+                                                            <canvas id="privacyChart"></canvas>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Agencies Section -->
+                                        <div class="row mb-5" id="agencies">
+                                            <div class="col-12 mb-4">
+                                                <h3 class="fw-bold">Partner Agencies</h3>
+                                            </div>
+                                            <div class="col-md-3 grid-margin stretch-card">
+                                                <div class="card shadow-sm border-0 text-center agency-card">
+                                                    <div class="card-body">
+                                                        <div class="agency-logo-container mb-3">
+                                                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/DICT_Standard_Sub-brand_Logo.png/250px-DICT_Standard_Sub-brand_Logo.png"
+                                                                alt="DICT Logo" class="img-fluid agency-logo-small">
+                                                        </div>
+                                                        <h5 class="fw-bold">DICT</h5>
+                                                        <p class="text-muted small">Dept. of Info. & Comm. Tech</p>
+                                                        <div class="d-grid gap-2 mt-3">
+                                                            <a href="agency_dict.html"
+                                                                class="btn btn-outline-primary btn-sm">View Profile</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 grid-margin stretch-card">
+                                                <div class="card shadow-sm border-0 text-center agency-card">
+                                                    <div class="card-body">
+                                                        <div class="agency-logo-container mb-3">
+                                                            <img src="https://pbs.twimg.com/profile_images/1189088386696404992/7CKUp2rN.jpg"
+                                                                alt="DOJ Logo"
+                                                                class="img-fluid agency-logo-small rounded-circle">
+                                                        </div>
+                                                        <h5 class="fw-bold">DOJ Cybercrime</h5>
+                                                        <p class="text-muted small">DOJ Task Force</p>
+                                                        <div class="d-grid gap-2 mt-3">
+                                                            <a href="agency_doj.html"
+                                                                class="btn btn-outline-primary btn-sm">View Profile</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 grid-margin stretch-card">
+                                                <div class="card shadow-sm border-0 text-center agency-card">
+                                                    <div class="card-body">
+                                                        <div class="agency-logo-container mb-3">
+                                                            <img src="https://mb.com.ph/uploads/imported_images/mb-mkt-neo-prod-1-uploads/87273_7c1318601a/87273_7c1318601a.jpeg"
+                                                                alt="NBI Logo"
+                                                                class="img-fluid agency-logo-small rounded-circle">
+                                                        </div>
+                                                        <h5 class="fw-bold">NBI Cybercrime</h5>
+                                                        <p class="text-muted small">NBI Division</p>
+                                                        <div class="d-grid gap-2 mt-3">
+                                                            <a href="agency_nbi.html"
+                                                                class="btn btn-outline-primary btn-sm">View Profile</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3 grid-margin stretch-card">
+                                                <div class="card shadow-sm border-0 text-center agency-card">
+                                                    <div class="card-body">
+                                                        <div class="agency-logo-container mb-3">
+                                                            <img src="https://disini.ph/site/wp-content/uploads/2016/07/disini-npc.jpg"
+                                                                alt="NPC Logo" class="img-fluid agency-logo-small">
+                                                        </div>
+                                                        <h5 class="fw-bold">NPC</h5>
+                                                        <p class="text-muted small">National Privacy Commission</p>
+                                                        <div class="d-grid gap-2 mt-3">
+                                                            <a href="agency_npc.html"
+                                                                class="btn btn-outline-primary btn-sm">View Profile</a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Alerts Section -->
+                                        <div class="row" id="alerts">
+                                            <div class="col-lg-6 grid-margin stretch-card">
+                                                <div class="card card-rounded border-top border-danger border-4">
+                                                    <div class="card-body">
+                                                        <h4 class="card-title card-title-dash"><i
+                                                                class="bi bi-shield-lock-fill text-danger me-2"></i>
+                                                            Report Identity Theft</h4>
+                                                        <p class="text-muted">Steps to take if your information is
+                                                            compromised.</p>
+                                                        <ul class="list-arrow">
+                                                            <li>Secure your accounts (2FA)</li>
+                                                            <li>Notice your bank immediately</li>
+                                                            <li>Gather evidence & screenshots</li>
+                                                            <li>File a complaint with DOJ/NBI</li>
+                                                        </ul>
+                                                        <button class="btn btn-danger btn-sm text-white mt-3"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#dojContactModal">Contact DOJ</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 grid-margin stretch-card">
+                                                <div class="card card-rounded border-top border-warning border-4">
+                                                    <div class="card-body">
+                                                        <h4 class="card-title card-title-dash"><i
+                                                                class="bi bi-search text-warning me-2"></i> Detect Scams
+                                                        </h4>
+                                                        <p class="text-muted">Common red flags for online fraud.</p>
+                                                        <ul class="list-arrow">
+                                                            <li>Unsolicited high-profit offers</li>
+                                                            <li>Pressure to act immediately</li>
+                                                            <li>Suspicious URLs (misspellings)</li>
+                                                            <li>Requests for crypto transfers</li>
+                                                        </ul>
+                                                        <button class="btn btn-warning btn-sm mt-3"
+                                                            data-bs-toggle="modal"
+                                                            data-bs-target="#nbiContactModal">Report to NBI</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Project Tracker -->
+                                        <div class="row" id="projects">
+                                            <div class="col-lg-12 grid-margin stretch-card">
+                                                <div class="card card-rounded">
+                                                    <div class="card-body">
+                                                        <h4 class="card-title card-title-dash">Major ICT Initiatives
+                                                        </h4>
+                                                        <div class="table-responsive">
+                                                            <table class="table select-table">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Project Name</th>
+                                                                        <th>Agency</th>
+                                                                        <th>Progress</th>
+                                                                        <th>Status</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td>
+                                                                            <h6 class="fw-bold">National Broadband Plan
+                                                                            </h6>
+                                                                            <p class="small text-muted">Connectivity
+                                                                                blueprint</p>
+                                                                        </td>
+                                                                        <td><span
+                                                                                class="badge badge-opacity-primary">DICT</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div
+                                                                                class="d-flex justify-content-between mb-1">
+                                                                                <span class="text-primary">75%</span>
+                                                                            </div>
+                                                                            <div class="progress progress-md">
+                                                                                <div class="progress-bar bg-primary"
+                                                                                    role="progressbar"
+                                                                                    style="width: 75%"></div>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="badge badge-opacity-success">
+                                                                                Active</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>
+                                                                            <h6 class="fw-bold">Free Wi-Fi for All</h6>
+                                                                            <p class="small text-muted">Public
+                                                                                accessibility</p>
+                                                                        </td>
+                                                                        <td><span
+                                                                                class="badge badge-opacity-primary">DICT</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div
+                                                                                class="d-flex justify-content-between mb-1">
+                                                                                <span class="text-success">60%</span>
+                                                                            </div>
+                                                                            <div class="progress progress-md">
+                                                                                <div class="progress-bar bg-success"
+                                                                                    role="progressbar"
+                                                                                    style="width: 60%"></div>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="badge badge-opacity-success">
+                                                                                Ongoing</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>
+                                                                            <h6 class="fw-bold">PhilSys (National ID)
+                                                                            </h6>
+                                                                            <p class="small text-muted">Identity
+                                                                                harmonization</p>
+                                                                        </td>
+                                                                        <td><span
+                                                                                class="badge badge-opacity-warning">PSA/DICT</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div
+                                                                                class="d-flex justify-content-between mb-1">
+                                                                                <span class="text-warning">82%</span>
+                                                                            </div>
+                                                                            <div class="progress progress-md">
+                                                                                <div class="progress-bar bg-warning"
+                                                                                    role="progressbar"
+                                                                                    style="width: 82%"></div>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="badge badge-opacity-info">
+                                                                                Issuance</div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Contact Section -->
+                                        <div class="row" id="contact">
+                                            <div class="col-lg-7 grid-margin stretch-card">
+                                                <div class="card card-rounded">
+                                                    <div class="card-body">
+                                                        <h4 class="card-title card-title-dash">Agency Contacts</h4>
+                                                        <div class="table-responsive">
+                                                            <table class="table table-hover">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Agency</th>
+                                                                        <th>Email</th>
+                                                                        <th>Phone</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="agency-contact-row table-active"
+                                                                        data-agency="DICT" style="cursor: pointer;">
+                                                                        <td class="fw-bold">DICT</td>
+                                                                        <td>info@dict.gov.ph</td>
+                                                                        <td>(02) 8920-0101</td>
+                                                                    </tr>
+                                                                    <tr class="agency-contact-row" data-agency="NPC"
+                                                                        style="cursor: pointer;">
+                                                                        <td class="fw-bold">NPC</td>
+                                                                        <td>complaints@privacy.gov.ph</td>
+                                                                        <td>(02) 8234-2228</td>
+                                                                    </tr>
+                                                                    <tr class="agency-contact-row" data-agency="DOJ"
+                                                                        style="cursor: pointer;">
+                                                                        <td class="fw-bold">DOJ Cybercrime</td>
+                                                                        <td>cybercrime@doj.gov.ph</td>
+                                                                        <td>(02) 8524-8216</td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-5 grid-margin stretch-card">
+                                                <div class="card card-rounded">
+                                                    <div class="card-body">
+                                                        <h4 class="card-title card-title-dash" id="mapTitle">DICT
+                                                            Headquarters</h4>
+                                                        <div class="ratio ratio-4x3 mb-3">
+                                                            <iframe id="mapFrame" class="map-iframe"
+                                                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.0339908863266!2d121.05658607590432!3d14.654032175765798!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b76f57890b0d%3A0xebc95e1eb7ba83dd!2sDepartment%20of%20Information%20and%20Communications%20Technology%20(DICT)!5e0!3m2!1sen!2sph!4v1714000000000!5m2!1sen!2sph"></iframe>
+                                                        </div>
+                                                        <p class="text-muted small" id="mapAddress"><i
+                                                                class="bi bi-geo-alt-fill text-danger me-1"></i> DICT
+                                                            Building, C.P. Garcia Avenue, Diliman, Quezon City</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- content-wrapper ends -->
+                <!-- partial:partials/_footer.html -->
+                <footer class="footer">
+                    <div class="d-sm-flex justify-content-center justify-content-sm-between">
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">National ICT
+                            Governance Dashboard</span>
+                        <span class="float-none float-sm-end d-block mt-1 mt-sm-0 text-center">Copyright © 2026. John
+                            Brix Coronejo. ITSP410 - CP-3A.</span>
+                    </div>
+                </footer>
+                <!-- partial -->
+            </div>
+            <!-- main-panel ends -->
+        </div>
+        <!-- page-body-wrapper ends -->
+    </div>
+
+    <!-- Modals -->
+    <div class="modal fade" id="dojContactModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-shield-shaded me-2"></i> DOJ Cybercrime</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p>Email: cybercrime@doj.gov.ph</p>
+                    <p>Phone: (02) 8524-8216</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="nbiContactModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-search me-2"></i> NBI Cybercrime</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p>Email: ccd@nbi.gov.ph</p>
+                    <p>Phone: (02) 8523-8231</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- plugins:js -->
+    <script src="assets/vendors/js/vendor.bundle.base.js"></script>
+    <script src="assets/vendors/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <script src="assets/vendors/chart.js/chart.umd.js"></script>
+    <script src="assets/vendors/progressbar.js/progressbar.min.js"></script>
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="assets/js/off-canvas.js"></script>
+    <script src="assets/js/template.js"></script>
+    <script src="assets/js/settings.js"></script>
+    <script src="assets/js/hoverable-collapse.js"></script>
+    <script src="assets/js/todolist.js"></script>
+    <!-- endinject -->
+    <!-- Custom script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+/* Custom Styles for National ICT Governance Dashboard */
+
+/* Chart Containers */
+.chart-container-large {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+.chart-container-medium {
+    position: relative;
+    height: 250px;
+    width: 100%;
+}
+
+/* Progress Bars */
+.interactive-progress {
+    height: 12px;
+    cursor: pointer;
+}
+
+.standard-progress {
+    height: 10px;
+}
+
+/* Custom Colors for Specific Projects */
+.text-digitaljobs {
+    color: #6f42c1 !important;
+}
+
+.bg-digitaljobs {
+    background-color: #6f42c1 !important;
+}
+
+/* Social Icon Buttons */
+.social-icon-btn {
+    width: 45px;
+    height: 45px;
+}
+
+/* Map Iframe */
+.map-iframe {
+    border: 0;
+    border-radius: 8px;
+}
+
+/* Nav Links hover effects (optional nice touch) */
+.nav-link:hover {
+    color: #ffd700 !important;
+    transition: color 0.2s ease-in-out;
+}
+
+/* Agency Card Styles */
+.agency-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.agency-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+}
+
+.agency-logo-container {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.agency-logo-small {
+    max-height: 80px;
+    object-fit: contain;
+}
+
+/* Readability Fixes */
+.card-title-dash {
+    color: #000000 !important;
+    font-weight: 700 !important;
+}
+
+.card-subtitle-dash, .text-secondary {
+    color: #444444 !important;
+}
+
+.statistics-title, .rate-percentage {
+    color: #333333 !important;
+    font-weight: 700 !important;
+}
+
+.progress-label {
+    color: #000000 !important;
+}
+
+.welcome-text, .welcome-sub-text {
+    color: #000000 !important;
+}
+
+.text-primary { color: #1F3BB3 !important; }
+.text-danger { color: #B31F1F !important; }
+.text-success { color: #1FB348 !important; }
+.text-warning { color: #B38F1F !important; }
+.text-info { color: #1F92B3 !important; }
